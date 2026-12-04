@@ -325,7 +325,7 @@ function initHero() {
 function initManifesto() {
   const el = $('#manifesto');
   if (!el) return;
-  const KEYS = ['convence.', 'escuta,', 'identidade', 'própria.'];
+  const KEYS = ['experiência', 'real', 'encenado:', 'cinema,', 'estar', 'lá.'];
   const words = el.textContent.trim().split(/\s+/);
   el.innerHTML = words.map(w =>
     `<span class="w${KEYS.includes(w) ? ' key' : ''}">${w}</span>`
@@ -427,7 +427,7 @@ function initModal() {
       media.innerHTML = '';
       media.appendChild((img || $('.project-placeholder', card)).cloneNode(true));
     }
-    cta.href = waLink(`Olá, Caju Films! Vi o projeto "${t}" no site e quero algo nesse nível para a minha marca. Podemos conversar?`);
+    cta.href = waLink(`Olá, Caju Films! Vi "${t}" no site e quero um filme com essa sensibilidade. Podemos conversar?`);
   };
 
   const visibleIdx = () => cards.map((c, i) => c.classList.contains('is-filtered') ? -1 : i).filter(i => i >= 0);
@@ -484,9 +484,9 @@ const Brief = (() => {
     if (n) msg += ` Sou ${n}${e ? `, da ${e}` : ''}.`;
     else if (e) msg += ` Falo em nome da ${e}.`;
     msg += state.tipo
-      ? ` Quero conversar sobre um projeto de ${state.tipo}`
+      ? ` Quero conversar sobre um ${state.tipo}`
       : ' Quero conversar sobre um projeto';
-    msg += state.prazo ? ` — ${state.prazo}.` : '.';
+    msg += state.prazo ? `, ${state.prazo}.` : '.';
     msg += ' Cheguei pelo site.';
     return msg;
   };

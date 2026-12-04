@@ -577,7 +577,7 @@ html:not(.js) .loader { display: none; }
 
 .hero-title {
   font-family: var(--serif);
-  font-size: clamp(46px, 8.2vw, 124px);
+  font-size: clamp(42px, 7.2vw, 112px);
   font-weight: 500;
   line-height: .95;
   letter-spacing: -0.035em;
@@ -678,7 +678,7 @@ section { position: relative; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   animation: spin 24s linear infinite;
 }
-.seal-text text { font-size: 13.5px; letter-spacing: .28em; fill: var(--cinza); font-family: var(--sans); }
+.seal-text text { font-size: 12.2px; letter-spacing: .2em; fill: var(--cinza); font-family: var(--sans); }
 .seal-mark { position: absolute; inset: 50px; width: 80px; height: 80px; color: var(--sombra); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -800,6 +800,33 @@ section { position: relative; }
 .card:hover .card-go { color: var(--caju-claro); }
 .card:hover .card-go svg { transform: translateX(6px); }
 
+
+/* Card em destaque — Weddings */
+.card--feature {
+  grid-column: span 2;
+  background: linear-gradient(150deg, var(--sombra) 0%, #2A1D15 60%, var(--caju-escuro) 140%);
+  min-height: 380px;
+}
+.card--feature::after { background: linear-gradient(150deg, var(--caju-escuro), var(--caju)); }
+.card--feature .card-num { color: rgba(232, 226, 217, .5); }
+.card--feature .card-mark { opacity: .35; color: var(--caju-claro); font-size: 220px; }
+.card--feature .card-title { color: var(--linho); font-size: clamp(44px, 5vw, 64px); font-style: italic; }
+.card--feature .card-desc { color: rgba(232, 226, 217, .72); max-width: 520px; font-size: 15px; }
+.card--feature .card-go { color: var(--caju-claro); }
+.card--feature:hover .card-go, .card--feature:hover .card-num { color: #fff; }
+.card--feature:hover .card-mark { color: #fff; opacity: .4; }
+
+/* Card de chamada */
+.card--cta {
+  background: var(--caju);
+  justify-content: flex-end;
+}
+.card--cta::after { background: linear-gradient(160deg, var(--sombra), var(--pedra)); }
+.card--cta .card-num { color: rgba(255, 255, 255, .75); margin-bottom: auto; }
+.card--cta .card-title { color: #fff; margin-top: 0; font-style: italic; }
+.card--cta .card-desc { color: rgba(255, 255, 255, .85); }
+.card--cta .card-go { color: #fff; }
+.card--cta:hover .card-go { color: var(--caju-claro); }
 
 /* ─────────────────────────────────────────────────────────────
    13. PROCESSO
@@ -944,6 +971,9 @@ section { position: relative; }
 .ph-5::before { background: radial-gradient(circle at 60% 55%, rgba(184,92,42,.75), transparent 35%), radial-gradient(ellipse at 20% 20%, rgba(232,226,217,.2), transparent 50%), linear-gradient(135deg, #3A3530, #1E1A17); }
 .ph-6 { background: #1A1613; }
 .ph-6::before { background: radial-gradient(ellipse at 15% 40%, rgba(210,122,69,.5), transparent 40%), radial-gradient(ellipse at 85% 60%, rgba(210,122,69,.35), transparent 40%), radial-gradient(ellipse at 50% 100%, rgba(232,226,217,.15), transparent 50%), linear-gradient(180deg, #1E1A17, #2E2824); }
+
+.ph-7 { background: #24170F; }
+.ph-7::before { background: radial-gradient(ellipse at 75% 35%, rgba(232,226,217,.32), transparent 45%), radial-gradient(ellipse at 30% 70%, rgba(210,122,69,.6), transparent 50%), radial-gradient(circle at 85% 90%, rgba(184,92,42,.45), transparent 35%), linear-gradient(135deg, #1E1A17, #3A2A20); }
 
 .ph-num {
   position: absolute; left: 28px; bottom: 18px; z-index: 1;
@@ -1215,6 +1245,7 @@ section { position: relative; }
 @media (max-width: 1080px) {
   .nav-link { padding: 10px 10px; }
   .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .card--cta { grid-column: span 2; min-height: 240px; }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 56px; }
   .steps-rail { display: none; }
   .contato-grid { grid-template-columns: 1fr; }
@@ -1249,6 +1280,8 @@ section { position: relative; }
 
   .section-header-row { align-items: flex-start; }
   .cards-grid { grid-template-columns: 1fr; }
+  .card--feature, .card--cta { grid-column: auto; }
+  .card--feature .card-mark { font-size: 150px; }
   .card { min-height: 280px; padding: 28px 24px; }
   .steps { grid-template-columns: 1fr; gap: 40px; }
 
