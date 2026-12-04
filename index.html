@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1E1A17" />
   <meta name="author" content="Caju Films" />
 
@@ -13,8 +13,6 @@
   <link rel="canonical" href="https://cajufilms.com.br/" />
 
   <!-- ─── FAVICON ───────────────────────────────────────────────── -->
-  <!-- Coloque os arquivos na pasta /assets/ -->
-  <link rel="icon"             href="assets/favicon.ico" sizes="any" />
   <link rel="icon"             href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
@@ -32,7 +30,6 @@
 
   <!-- ─── TWITTER CARDS ────────────────────────────────────────── -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:site"        content="@cajufilms" />
   <meta name="twitter:title"       content="Caju Films — Produção Audiovisual Premium" />
   <meta name="twitter:description" content="Cinema para quem constrói marcas." />
   <meta name="twitter:image"       content="https://cajufilms.com.br/assets/og-image.jpg" />
@@ -40,7 +37,7 @@
   <!-- ─── TIPOGRAFIA ───────────────────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <!-- ─── CSS ──────────────────────────────────────────────────── -->
   <link rel="stylesheet" href="style.css" />
@@ -57,10 +54,11 @@
         "url": "https://cajufilms.com.br",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://cajufilms.com.br/assets/og-image.jpg",
-          "width": 1200,
-          "height": 630
+          "url": "https://cajufilms.com.br/assets/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
         },
+        "image": "https://cajufilms.com.br/assets/og-image.jpg",
         "description": "Produtora audiovisual com direção de arte e ponto de vista autoral. Filmes institucionais, campanhas, arquitetura, lifestyle e eventos corporativos.",
         "telephone": "+5531995989536",
         "email": "cajufilms.rec@gmail.com",
@@ -83,420 +81,602 @@
     ]
   }
   </script>
+
+  <!-- Marca JS ativa antes do paint: evita "flash" de conteúdo sem animação -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body>
+<body class="is-loading">
+
+  <!-- ─── SÍMBOLO DA MARCA (reutilizado via <use>) ──────────────── -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="caju-c" viewBox="452 448 300 300">
+      <path d="M695 535C668 498 628 472 580 472C525 472 483 512 483 567L483 630C483 685 525 724 580 724C628 724 668 698 695 661"
+            fill="none" stroke="currentColor" stroke-width="31" stroke-linecap="round" />
+      <circle class="caju-dot" cx="714" cy="704" r="22" />
+    </symbol>
+  </svg>
+
+  <!-- ─── PRELOADER ─────────────────────────────────────────────── -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader-mark" viewBox="452 448 300 300">
+      <path class="loader-c" pathLength="1"
+            d="M695 535C668 498 628 472 580 472C525 472 483 512 483 567L483 630C483 685 525 724 580 724C628 724 668 698 695 661" />
+      <circle class="loader-dot" cx="714" cy="704" r="22" />
+    </svg>
+    <span class="loader-line"></span>
+  </div>
+
+  <!-- Camadas globais: grão de filme, progresso e cursor -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+
+  <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
 
   <!-- ══════════════════════════════════════════════════════════════
        NAVEGAÇÃO
-       [Logo · esquerda] [Links · centro absoluto] [CTA + Burger · direita]
   ══════════════════════════════════════════════════════════════ -->
-  <nav id="nav" class="site-nav" role="navigation" aria-label="Menu principal">
-
-    <a href="#hero" class="nav-logo" aria-label="Caju Films — página inicial">
-      <img src="caju-logo.png" alt="Caju Films" class="nav-logo-img" width="44" height="44" />
+  <header id="nav" class="site-nav">
+    <a href="#hero" class="nav-logo" aria-label="Caju Films — início">
+      <svg class="nav-mark" aria-hidden="true"><use href="#caju-c" /></svg>
+      <span class="nav-word">Caju <em>Films</em></span>
     </a>
 
-    <ul class="nav-links" role="list" id="navLinks">
-      <li><a href="#sobre"      class="nav-link">Sobre</a></li>
-      <li><a href="#linguagens" class="nav-link">Linguagens</a></li>
-      <li><a href="#projetos"   class="nav-link">Portfólio</a></li>
-    </ul>
+    <nav aria-label="Menu principal">
+      <ul class="nav-links" role="list">
+        <li><a href="#sobre"      class="nav-link" data-section="sobre">Manifesto</a></li>
+        <li><a href="#linguagens" class="nav-link" data-section="linguagens">Linguagens</a></li>
+        <li><a href="#processo"   class="nav-link" data-section="processo">Processo</a></li>
+        <li><a href="#projetos"   class="nav-link" data-section="projetos">Portfólio</a></li>
+      </ul>
+    </nav>
 
     <div class="nav-right">
-      <a href="https://wa.me/5531995989536?text=Ol%C3%A1%2C%20Caju%20Films.%20Cheguei%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
-         class="nav-cta" target="_blank" rel="noopener noreferrer">
-        Falar sobre seu projeto
+      <a href="#contato" class="nav-cta magnetic">
+        <span class="nav-cta-dot" aria-hidden="true"></span>
+        Iniciar projeto
       </a>
-      <button class="nav-burger" id="navBurger"
+      <button class="nav-burger" id="navBurger" type="button"
               aria-label="Abrir menu" aria-expanded="false" aria-controls="navOverlay">
-        <span class="burger-line"></span>
         <span class="burger-line"></span>
         <span class="burger-line"></span>
       </button>
     </div>
+  </header>
 
-  </nav>
-
-  <!-- Overlay mobile — fora da <nav> para não afetar o flex layout -->
+  <!-- Overlay mobile -->
   <div class="nav-overlay" id="navOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navegação">
-    <button class="overlay-close" aria-label="Fechar menu">
-      <span class="burger-line"></span>
-      <span class="burger-line"></span>
-    </button>
     <ul class="nav-overlay-links" role="list">
-      <li><a href="#sobre"      class="overlay-link">Sobre</a></li>
-      <li><a href="#linguagens" class="overlay-link">Linguagens</a></li>
-      <li><a href="#projetos"   class="overlay-link">Portfólio</a></li>
-      <li><a href="#contato"    class="overlay-link overlay-link--cta">Falar sobre seu projeto</a></li>
+      <li><a href="#sobre"      class="overlay-link"><span>01</span>Manifesto</a></li>
+      <li><a href="#linguagens" class="overlay-link"><span>02</span>Linguagens</a></li>
+      <li><a href="#processo"   class="overlay-link"><span>03</span>Processo</a></li>
+      <li><a href="#projetos"   class="overlay-link"><span>04</span>Portfólio</a></li>
+      <li><a href="#contato"    class="overlay-link overlay-link--cta">Iniciar um projeto →</a></li>
     </ul>
+    <p class="overlay-foot">Belo Horizonte · Brasil · Internacional</p>
   </div>
 
 
+  <main>
+
   <!-- ══════════════════════════════════════════════════════════════
-       HERO — Vídeo fullscreen
+       HERO — camadas: vídeo · luz caju · vinheta · moldura de câmera
 
-       Instruções de conteúdo:
-       ─ Vídeo principal:  assets/hero-reel.mp4
-         Especificações: H.264, 1080p, mín. 15 fps, max 20 MB
-         Cenas ideais:
-           · Close-up de lente com bokeh entrando/saindo de foco
-           · Drone sobre BH ao entardecer com luz dourada rasante
-           · Slow-mo de equipamento de cinema em operação
-           · Establishing shot de arquitetura com dolly in calculado
-           · Corte de colorização — paleta Sombra/Linho
-
-       ─ Poster (fallback): assets/hero-poster.jpg
-         Primeiro frame do vídeo ou o frame mais impactante (1920×1080)
-
-       Quando o arquivo de vídeo não existir:
-       O fundo Sombra (#1E1A17) é exibido automaticamente pelo CSS.
+       Vídeo principal: assets/hero-reel.mp4 (H.264, 1080p, ≤ 20 MB)
+       Poster:          assets/hero-poster.jpg (1920×1080)
+       Sem o vídeo, o fundo animado em luz caju é exibido sozinho.
   ══════════════════════════════════════════════════════════════ -->
   <section id="hero" aria-label="Caju Films — Produção Audiovisual Premium">
 
-    <!-- Fundo em vídeo -->
-    <div class="hero-bg" aria-hidden="true" id="heroBg">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto"
+    <div class="hero-bg" id="heroBg" aria-hidden="true">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
              poster="assets/hero-poster.jpg">
         <source src="assets/hero-reel.mp4" type="video/mp4" />
       </video>
+      <div class="hero-light hero-light--a" data-depth="40"></div>
+      <div class="hero-light hero-light--b" data-depth="-25"></div>
+      <div class="hero-light hero-light--c" data-depth="15"></div>
+      <svg class="hero-ghost" data-depth="-12"><use href="#caju-c" /></svg>
       <div class="hero-overlay"></div>
     </div>
 
-    <!-- Conteúdo sobreposto -->
-    <div class="hero-content">
+    <!-- Moldura de câmera -->
+    <div class="viewfinder" aria-hidden="true">
+      <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+      <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+      <div class="vf-rec"><i></i>REC</div>
+      <div class="vf-tc" id="timecode">00:00:00:00</div>
+      <div class="vf-meta vf-meta--l">4K · 24 FPS</div>
+      <div class="vf-meta vf-meta--r">BH · −19.92° −43.94°</div>
+    </div>
 
-      <!-- Isotipo C -->
-      <div class="hero-isotipo fade-up" aria-hidden="true">
-        <img src="caju-logo.png" alt="Caju Films" class="hero-logo-img" />
-      </div>
-
-      <p class="hero-label fade-up fade-delay-1">
-        Produção Audiovisual &nbsp;·&nbsp; BH — Brasil — Internacional
+    <div class="hero-content" id="heroContent">
+      <p class="hero-label hero-in" style="--d:0">
+        <span class="hero-label-line"></span>
+        Produção Audiovisual · BH — Brasil — Internacional
       </p>
 
-      <h1 class="hero-title fade-up fade-delay-2">
-        Cinema para quem<br>constrói marcas.
+      <h1 class="hero-title">
+        <span class="line"><span class="hero-in" style="--d:1">Cinema para quem</span></span>
+        <span class="line"><span class="hero-in" style="--d:2">constrói <em class="hl">marcas</em>.</span></span>
       </h1>
 
-      <p class="hero-sub fade-up fade-delay-3">
-        Produção audiovisual com direção de arte e ponto de vista autoral.
+      <p class="hero-sub hero-in" style="--d:3">
+        Produção audiovisual com direção de arte e ponto de vista autoral —
+        para marcas que querem ser lembradas, não apenas vistas.
       </p>
 
-      <div class="hero-actions fade-up fade-delay-4">
-        <a href="https://wa.me/5531995989536?text=Ol%C3%A1%2C%20Caju%20Films.%20Cheguei%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
-           class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          Falar sobre seu projeto
+      <div class="hero-actions hero-in" style="--d:4">
+        <a href="#contato" class="btn btn-caju magnetic">
+          <span>Quero um filme assim</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#projetos" class="btn btn-ghost">
-          Ver portfólio
+        <a href="#projetos" class="btn btn-ghost magnetic">
+          <span class="btn-play" aria-hidden="true"></span>
+          <span>Ver portfólio</span>
         </a>
       </div>
-
     </div>
 
-    <!-- Indicador de scroll -->
-    <div class="hero-scroll fade-up fade-delay-5" aria-hidden="true">
-      <div class="scroll-line"></div>
-    </div>
-
+    <a href="#sobre" class="hero-scroll hero-in" style="--d:5" aria-label="Rolar para o manifesto">
+      <span class="hero-scroll-text">Role</span>
+      <span class="scroll-line"></span>
+    </a>
   </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FAIXA — linguagens em movimento
+  ══════════════════════════════════════════════════════════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Marcas</span><svg><use href="#caju-c"/></svg>
+      <span>Arquitetura</span><svg><use href="#caju-c"/></svg>
+      <span>Lifestyle</span><svg><use href="#caju-c"/></svg>
+      <span>Viagens</span><svg><use href="#caju-c"/></svg>
+      <span>Eventos</span><svg><use href="#caju-c"/></svg>
+      <span>Corporate</span><svg><use href="#caju-c"/></svg>
+      <span>Marcas</span><svg><use href="#caju-c"/></svg>
+      <span>Arquitetura</span><svg><use href="#caju-c"/></svg>
+      <span>Lifestyle</span><svg><use href="#caju-c"/></svg>
+      <span>Viagens</span><svg><use href="#caju-c"/></svg>
+      <span>Eventos</span><svg><use href="#caju-c"/></svg>
+      <span>Corporate</span><svg><use href="#caju-c"/></svg>
+    </div>
+  </div>
 
 
   <!-- ══════════════════════════════════════════════════════════════
        SOBRE — Manifesto
   ══════════════════════════════════════════════════════════════ -->
   <section id="sobre" aria-labelledby="sobre-titulo">
-    <div class="section-inner section-inner--narrow">
+    <div class="section-inner">
+      <div class="sobre-grid">
+        <div class="sobre-aside">
+          <p class="eyebrow reveal"><span class="eyebrow-num">01</span> Manifesto</p>
+          <div class="sobre-seal reveal" aria-hidden="true">
+            <svg class="seal-text" viewBox="0 0 200 200">
+              <defs><path id="sealCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#sealCircle">IMAGENS QUE POSICIONAM · CAJU FILMS · DESDE BH ·</textPath></text>
+            </svg>
+            <svg class="seal-mark"><use href="#caju-c"/></svg>
+          </div>
+        </div>
 
-      <p class="label fade-up">Manifesto</p>
+        <div class="sobre-main">
+          <h2 id="sobre-titulo" class="section-title reveal">
+            Não fazemos vídeos.<br>
+            Fazemos <em class="hl">imagens que posicionam</em>.
+          </h2>
 
-      <h2 id="sobre-titulo" class="section-title fade-up fade-delay-1">
-        Não fazemos vídeos.<br>Fazemos imagens que posicionam.
-      </h2>
+          <p class="sobre-text scrub" id="manifesto">
+            A Caju Films é uma produtora audiovisual baseada em Belo Horizonte.
+            Trabalhamos com marcas, arquitetos, hoteleiros e curadores que sabem
+            que a imagem certa não documenta — ela convence. Cada projeto começa
+            com escuta, atravessa um processo criativo rigoroso e termina com uma
+            entrega que tem identidade própria.
+          </p>
 
-      <div class="sobre-accent fade-up fade-delay-2" aria-hidden="true"></div>
-
-      <p class="sobre-text fade-up fade-delay-2">
-        A Caju Films é uma produtora audiovisual baseada em Belo Horizonte.
-        Trabalhamos com marcas, arquitetos, hoteleiros e curadores que sabem
-        que a imagem certa não documenta — ela convence. Cada projeto começa
-        com escuta, atravessa um processo criativo rigoroso e termina com uma
-        entrega que tem identidade própria.
-      </p>
-
-      <p class="sobre-secondary fade-up fade-delay-3">
-        Disponíveis para projetos no Brasil e internacionalmente.
-      </p>
-
+          <ul class="pillars" role="list">
+            <li class="pillar reveal" style="--i:0">
+              <span class="pillar-k">Direção de arte</span>
+              <span class="pillar-v">Cada quadro é composto, não apenas captado.</span>
+            </li>
+            <li class="pillar reveal" style="--i:1">
+              <span class="pillar-k">Ponto de vista autoral</span>
+              <span class="pillar-v">Uma linguagem própria para cada marca.</span>
+            </li>
+            <li class="pillar reveal" style="--i:2">
+              <span class="pillar-k">Brasil &amp; exterior</span>
+              <span class="pillar-v">Equipe pronta para produzir em qualquer destino.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
 
   <!-- ══════════════════════════════════════════════════════════════
-       LINGUAGENS — O que fazemos
+       LINGUAGENS — clique leva ao briefing já pré-selecionado
   ══════════════════════════════════════════════════════════════ -->
   <section id="linguagens" aria-labelledby="linguagens-titulo">
     <div class="section-inner">
 
-      <header class="section-header fade-up">
-        <p class="label">Linguagens</p>
-        <h2 id="linguagens-titulo" class="section-title">
-          Cada projeto fala<br>uma linguagem.
-        </h2>
+      <header class="section-header">
+        <p class="eyebrow reveal"><span class="eyebrow-num">02</span> Linguagens</p>
+        <div class="section-header-row">
+          <h2 id="linguagens-titulo" class="section-title reveal">
+            Cada projeto fala<br><em class="hl">uma linguagem.</em>
+          </h2>
+          <p class="section-lead reveal">Escolha a sua — e a gente começa o briefing por ela.</p>
+        </div>
       </header>
 
       <div class="cards-grid">
-
-        <article class="card fade-up fade-delay-1">
+        <button type="button" class="card tilt reveal" style="--i:0" data-type="Marcas">
+          <span class="card-num">01</span>
           <span class="card-mark" aria-hidden="true">M</span>
-          <h3 class="card-title">Marcas</h3>
-          <p class="card-desc">Filmes institucionais e campanhas para marcas que precisam de linguagem — não apenas de vídeo.</p>
-        </article>
+          <span class="card-title">Marcas</span>
+          <span class="card-desc">Filmes institucionais e campanhas para marcas que precisam de linguagem — não apenas de vídeo.</span>
+          <span class="card-go">Começar por aqui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
 
-        <article class="card fade-up fade-delay-2">
+        <button type="button" class="card tilt reveal" style="--i:1" data-type="Corporate">
+          <span class="card-num">02</span>
           <span class="card-mark" aria-hidden="true">C</span>
-          <h3 class="card-title">Corporate</h3>
-          <p class="card-desc">Cobertura de eventos, convenções e treinamentos com estética de alto padrão e entrega ágil.</p>
-        </article>
+          <span class="card-title">Corporate</span>
+          <span class="card-desc">Cobertura de eventos, convenções e treinamentos com estética de alto padrão e entrega ágil.</span>
+          <span class="card-go">Começar por aqui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
 
-        <article class="card fade-up fade-delay-3">
+        <button type="button" class="card tilt reveal" style="--i:2" data-type="Arquitetura">
+          <span class="card-num">03</span>
           <span class="card-mark" aria-hidden="true">A</span>
-          <h3 class="card-title">Arquitetura</h3>
-          <p class="card-desc">Para arquitetos, construtores e estúdios de design. Cada ângulo escolhido para revelar — não apenas registrar.</p>
-        </article>
+          <span class="card-title">Arquitetura</span>
+          <span class="card-desc">Para arquitetos, construtores e estúdios de design. Cada ângulo escolhido para revelar — não apenas registrar.</span>
+          <span class="card-go">Começar por aqui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
 
-        <article class="card fade-up fade-delay-1">
+        <button type="button" class="card tilt reveal" style="--i:3" data-type="Lifestyle">
+          <span class="card-num">04</span>
           <span class="card-mark" aria-hidden="true">L</span>
-          <h3 class="card-title">Lifestyle</h3>
-          <p class="card-desc">Moda, gastronomia, beleza e experiências de marca. Conteúdo editorial com identidade visual própria.</p>
-        </article>
+          <span class="card-title">Lifestyle</span>
+          <span class="card-desc">Moda, gastronomia, beleza e experiências de marca. Conteúdo editorial com identidade visual própria.</span>
+          <span class="card-go">Começar por aqui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
 
-        <article class="card fade-up fade-delay-2">
+        <button type="button" class="card tilt reveal" style="--i:4" data-type="Eventos">
+          <span class="card-num">05</span>
           <span class="card-mark" aria-hidden="true">E</span>
-          <h3 class="card-title">Eventos</h3>
-          <p class="card-desc">De formaturas a eventos de luxo — cobertura completa que respeita o detalhe e o ritmo do ao vivo.</p>
-        </article>
+          <span class="card-title">Eventos</span>
+          <span class="card-desc">De formaturas a eventos de luxo — cobertura completa que respeita o detalhe e o ritmo do ao vivo.</span>
+          <span class="card-go">Começar por aqui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
 
-        <article class="card fade-up fade-delay-3">
+        <button type="button" class="card tilt reveal" style="--i:5" data-type="Viagens">
+          <span class="card-num">06</span>
           <span class="card-mark" aria-hidden="true">V</span>
-          <h3 class="card-title">Viagens</h3>
-          <p class="card-desc">Produções em destino para hotéis, turismo e experiências premium. Disponíveis internacionalmente.</p>
-        </article>
-
+          <span class="card-title">Viagens</span>
+          <span class="card-desc">Produções em destino para hotéis, turismo e experiências premium. Disponíveis internacionalmente.</span>
+          <span class="card-go">Começar por aqui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
       </div>
     </div>
   </section>
 
 
   <!-- ══════════════════════════════════════════════════════════════
-       PORTFÓLIO — 6 projetos selecionados
-
-       Para substituir cada placeholder, coloque a tag <img> dentro
-       de .project-thumb e remova o .project-placeholder:
-
-         <div class="project-thumb">
-           <img src="assets/projeto-zoomlion.jpg"
-                alt="Descrição da imagem para acessibilidade"
-                loading="lazy" width="1200" height="675" />
-         </div>
-
-       Especificações de imagem recomendadas:
-         · Formato: JPG (qualidade 85) ou WebP
-         · Dimensões: 1200 × 675 px (proporção 16:9)
-         · Tamanho máximo: 400 KB por imagem
+       PROCESSO — Como trabalhamos
   ══════════════════════════════════════════════════════════════ -->
-  <section id="projetos" aria-labelledby="projetos-titulo">
+  <section id="processo" aria-labelledby="processo-titulo">
     <div class="section-inner">
-
-      <header class="projetos-header fade-up">
-        <p class="label label--accent">Portfólio</p>
-        <h2 id="projetos-titulo" class="section-title section-title--light">
-          Trabalhos selecionados.
-        </h2>
+      <header class="section-header">
+        <p class="eyebrow eyebrow--light reveal"><span class="eyebrow-num">03</span> Processo</p>
+        <div class="section-header-row">
+          <h2 id="processo-titulo" class="section-title section-title--light reveal">
+            Da primeira conversa<br><em class="hl">à última cor.</em>
+          </h2>
+          <p class="section-lead section-lead--light reveal">Um método claro, para você saber exatamente o que acontece em cada etapa.</p>
+        </div>
       </header>
 
-      <div class="projetos-grid">
-
-        <!-- 01 — Zoomlion (Marcas · China) -->
-        <article class="project-card fade-up fade-delay-1" data-index="0">
-          <div class="project-thumb">
-            <!-- <img src="assets/projeto-zoomlion.jpg" alt="Zoomlion — Lançamento Global, China" loading="lazy" width="1200" height="675" /> -->
-            <div class="project-placeholder" aria-hidden="true">
-              <span class="project-placeholder-num">01</span>
-            </div>
-          </div>
-          <footer class="project-info">
-            <h3 class="project-title">Zoomlion — Lançamento Global</h3>
-            <span class="project-cat">Marcas · China</span>
-          </footer>
-          <div class="project-line" aria-hidden="true"></div>
-        </article>
-
-        <!-- 02 — Hotel Fazenda (Lifestyle · Turismo) -->
-        <article class="project-card fade-up fade-delay-2" data-index="1">
-          <div class="project-thumb">
-            <!-- <img src="assets/projeto-hotel-fazenda.jpg" alt="Hotel Fazenda — Lifestyle e Turismo" loading="lazy" width="1200" height="675" /> -->
-            <div class="project-placeholder" aria-hidden="true">
-              <span class="project-placeholder-num">02</span>
-            </div>
-          </div>
-          <footer class="project-info">
-            <h3 class="project-title">Hotel Fazenda</h3>
-            <span class="project-cat">Lifestyle · Turismo</span>
-          </footer>
-          <div class="project-line" aria-hidden="true"></div>
-        </article>
-
-        <!-- 03 — Arquitetura -->
-        <article class="project-card fade-up fade-delay-1" data-index="2">
-          <div class="project-thumb">
-            <!-- <img src="assets/projeto-arquitetura.jpg" alt="Projeto de Arquitetura residencial — Belo Horizonte" loading="lazy" width="1200" height="675" /> -->
-            <div class="project-placeholder" aria-hidden="true">
-              <span class="project-placeholder-num">03</span>
-            </div>
-          </div>
-          <footer class="project-info">
-            <h3 class="project-title">Residência — Arquitetura</h3>
-            <span class="project-cat">Arquitetura · BH</span>
-          </footer>
-          <div class="project-line" aria-hidden="true"></div>
-        </article>
-
-        <!-- 04 — Suíça (Viagens) -->
-        <article class="project-card fade-up fade-delay-2" data-index="3">
-          <div class="project-thumb">
-            <!-- <img src="assets/projeto-suica.jpg" alt="Suíça — Produção audiovisual em destino" loading="lazy" width="1200" height="675" /> -->
-            <div class="project-placeholder" aria-hidden="true">
-              <span class="project-placeholder-num">04</span>
-            </div>
-          </div>
-          <footer class="project-info">
-            <h3 class="project-title">Suíça — Em Destino</h3>
-            <span class="project-cat">Viagens · Internacional</span>
-          </footer>
-          <div class="project-line" aria-hidden="true"></div>
-        </article>
-
-        <!-- 05 — Lifestyle -->
-        <article class="project-card fade-up fade-delay-1" data-index="4">
-          <div class="project-thumb">
-            <!-- <img src="assets/projeto-lifestyle.jpg" alt="Lifestyle — Produção editorial de marca" loading="lazy" width="1200" height="675" /> -->
-            <div class="project-placeholder" aria-hidden="true">
-              <span class="project-placeholder-num">05</span>
-            </div>
-          </div>
-          <footer class="project-info">
-            <h3 class="project-title">Editorial — Lifestyle</h3>
-            <span class="project-cat">Lifestyle · Editorial</span>
-          </footer>
-          <div class="project-line" aria-hidden="true"></div>
-        </article>
-
-        <!-- 06 — Corporativo -->
-        <article class="project-card fade-up fade-delay-2" data-index="5">
-          <div class="project-thumb">
-            <!-- <img src="assets/projeto-corporativo.jpg" alt="Evento corporativo — Cobertura audiovisual" loading="lazy" width="1200" height="675" /> -->
-            <div class="project-placeholder" aria-hidden="true">
-              <span class="project-placeholder-num">06</span>
-            </div>
-          </div>
-          <footer class="project-info">
-            <h3 class="project-title">Evento — Corporativo</h3>
-            <span class="project-cat">Corporate · Evento</span>
-          </footer>
-          <div class="project-line" aria-hidden="true"></div>
-        </article>
-
-      </div>
-
-      <div class="projetos-cta fade-up">
-        <a href="https://www.instagram.com/caju.films/"
-           class="btn btn-outline-light" target="_blank" rel="noopener noreferrer">
-          Ver portfólio completo no Instagram
-        </a>
-      </div>
-
+      <ol class="steps" id="steps">
+        <li class="steps-rail" aria-hidden="true"><span class="steps-fill" id="stepsFill"></span></li>
+        <li class="step reveal" style="--i:0">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-num">01</span>
+          <h3 class="step-title">Escuta</h3>
+          <p class="step-desc">Entendemos sua marca, seu público e o que a imagem precisa provocar.</p>
+        </li>
+        <li class="step reveal" style="--i:1">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-num">02</span>
+          <h3 class="step-title">Conceito</h3>
+          <p class="step-desc">Roteiro, referências e direção de arte — o filme existe antes de ser filmado.</p>
+        </li>
+        <li class="step reveal" style="--i:2">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-num">03</span>
+          <h3 class="step-title">Captação</h3>
+          <p class="step-desc">Equipe enxuta, equipamento de cinema e atenção obsessiva ao detalhe.</p>
+        </li>
+        <li class="step reveal" style="--i:3">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-num">04</span>
+          <h3 class="step-title">Pós &amp; entrega</h3>
+          <p class="step-desc">Montagem, cor e som com assinatura — nos formatos de cada canal.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
 
   <!-- ══════════════════════════════════════════════════════════════
-       CONTATO — CTA final
+       PORTFÓLIO
+
+       Para usar uma imagem real, coloque dentro de .project-thumb:
+         <img src="assets/projeto-zoomlion.jpg" alt="…" loading="lazy" width="1200" height="675" />
+       (o placeholder some automaticamente quando há <img>).
+
+       Para tocar um vídeo no modal, preencha data-video no <article>
+       com um link do YouTube, Vimeo ou um arquivo .mp4.
   ══════════════════════════════════════════════════════════════ -->
-  <section id="contato" aria-labelledby="contato-titulo">
-    <div class="section-inner section-inner--narrow">
+  <section id="projetos" aria-labelledby="projetos-titulo">
+    <div class="section-inner section-inner--wide">
 
-      <p class="label label--accent fade-up">Próximo passo</p>
+      <header class="section-header">
+        <p class="eyebrow eyebrow--light reveal"><span class="eyebrow-num">04</span> Portfólio</p>
+        <div class="section-header-row">
+          <h2 id="projetos-titulo" class="section-title section-title--light reveal">
+            Trabalhos <em class="hl">selecionados.</em>
+          </h2>
+          <div class="filters reveal" role="group" aria-label="Filtrar projetos">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter" data-filter="marcas" aria-pressed="false">Marcas</button>
+            <button type="button" class="filter" data-filter="lifestyle" aria-pressed="false">Lifestyle</button>
+            <button type="button" class="filter" data-filter="arquitetura" aria-pressed="false">Arquitetura</button>
+            <button type="button" class="filter" data-filter="viagens" aria-pressed="false">Viagens</button>
+            <button type="button" class="filter" data-filter="corporate" aria-pressed="false">Corporate</button>
+          </div>
+        </div>
+      </header>
 
-      <h2 id="contato-titulo" class="contato-title fade-up fade-delay-1">
-        Tem um projeto<br>em mente?
-      </h2>
+      <div class="projetos-grid" id="projetosGrid">
 
-      <div class="contato-divider fade-up fade-delay-2" aria-hidden="true"></div>
+        <article class="project-card project-card--wide reveal" data-cat="marcas" data-video=""
+                 data-desc="Filme de lançamento global para uma marca industrial — escala, precisão e presença, captados na China.">
+          <button type="button" class="project-open" aria-label="Abrir projeto: Zoomlion — Lançamento Global">
+            <div class="project-thumb">
+              <div class="project-placeholder ph-1" aria-hidden="true"><span class="ph-num">01</span></div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Zoomlion — Lançamento Global</h3>
+              <span class="project-cat">Marcas · China</span>
+            </div>
+          </button>
+        </article>
 
-      <p class="contato-sub fade-up fade-delay-3">
-        Agende uma conversa direta.<br>
-        Sem formulários. Sem burocracia.
-      </p>
+        <article class="project-card reveal" data-cat="lifestyle viagens" data-video=""
+                 data-desc="Lifestyle e turismo: o ritmo lento do campo traduzido em imagem — para hospedar antes mesmo da reserva.">
+          <button type="button" class="project-open" aria-label="Abrir projeto: Hotel Fazenda">
+            <div class="project-thumb">
+              <div class="project-placeholder ph-2" aria-hidden="true"><span class="ph-num">02</span></div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Hotel Fazenda</h3>
+              <span class="project-cat">Lifestyle · Turismo</span>
+            </div>
+          </button>
+        </article>
 
-      <div class="contato-actions fade-up fade-delay-4">
-        <a href="https://wa.me/5531995989536?text=Ol%C3%A1%2C%20Caju%20Films.%20Cheguei%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
-           class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          Falar pelo WhatsApp
+        <article class="project-card reveal" data-cat="arquitetura" data-video=""
+                 data-desc="Residência em Belo Horizonte. Cada ângulo escolhido para revelar a intenção do projeto — não apenas registrar.">
+          <button type="button" class="project-open" aria-label="Abrir projeto: Residência — Arquitetura">
+            <div class="project-thumb">
+              <div class="project-placeholder ph-3" aria-hidden="true"><span class="ph-num">03</span></div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Residência — Arquitetura</h3>
+              <span class="project-cat">Arquitetura · BH</span>
+            </div>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-cat="viagens" data-video=""
+                 data-desc="Produção em destino na Suíça: paisagem, luz e experiência premium com olhar editorial.">
+          <button type="button" class="project-open" aria-label="Abrir projeto: Suíça — Em Destino">
+            <div class="project-thumb">
+              <div class="project-placeholder ph-4" aria-hidden="true"><span class="ph-num">04</span></div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Suíça — Em Destino</h3>
+              <span class="project-cat">Viagens · Internacional</span>
+            </div>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-cat="lifestyle" data-video=""
+                 data-desc="Conteúdo editorial de marca com identidade visual própria — moda, textura e luz natural.">
+          <button type="button" class="project-open" aria-label="Abrir projeto: Editorial — Lifestyle">
+            <div class="project-thumb">
+              <div class="project-placeholder ph-5" aria-hidden="true"><span class="ph-num">05</span></div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Editorial — Lifestyle</h3>
+              <span class="project-cat">Lifestyle · Editorial</span>
+            </div>
+          </button>
+        </article>
+
+        <article class="project-card project-card--wide reveal" data-cat="corporate" data-video=""
+                 data-desc="Cobertura de evento corporativo com estética de alto padrão e entrega ágil para comunicação interna e redes.">
+          <button type="button" class="project-open" aria-label="Abrir projeto: Evento — Corporativo">
+            <div class="project-thumb">
+              <div class="project-placeholder ph-6" aria-hidden="true"><span class="ph-num">06</span></div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Evento — Corporativo</h3>
+              <span class="project-cat">Corporate · Evento</span>
+            </div>
+          </button>
+        </article>
+
+      </div>
+
+      <div class="projetos-cta reveal">
+        <a href="https://www.instagram.com/caju.films/" class="btn btn-outline-light magnetic" target="_blank" rel="noopener noreferrer">
+          <span>Portfólio completo no Instagram</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
         </a>
-        <!--
-          ── CALENDLY / GOOGLE MEET ────────────────────────────────────
-          Quando disponível, ative descomentando:
-
-          <a href="https://calendly.com/cajufilms/30min"
-             class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            Agendar uma call
-          </a>
-          ─────────────────────────────────────────────────────────── -->
       </div>
-
-      <div class="contato-links fade-up fade-delay-5">
-        <a href="https://www.instagram.com/caju.films/"
-           class="contato-link" target="_blank" rel="noopener noreferrer">@caju.films</a>
-        <span class="contato-sep" aria-hidden="true">·</span>
-        <a href="mailto:cajufilms.rec@gmail.com"
-           class="contato-link">cajufilms.rec@gmail.com</a>
-      </div>
-
     </div>
   </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CONTATO — briefing interativo → WhatsApp
+       Nada é armazenado no site: o botão apenas abre o WhatsApp
+       com a mensagem montada.
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="contato" aria-labelledby="contato-titulo">
+    <div class="contato-glow" aria-hidden="true"></div>
+    <div class="section-inner">
+      <div class="contato-grid">
+
+        <div class="contato-intro">
+          <p class="eyebrow eyebrow--accent reveal"><span class="eyebrow-num">05</span> Próximo passo</p>
+          <h2 id="contato-titulo" class="contato-title reveal">
+            Tem um projeto<br><em class="hl">em mente?</em>
+          </h2>
+          <p class="contato-sub reveal">
+            Conte em três toques. A conversa continua no WhatsApp —
+            direta, sem formulários longos, sem burocracia.
+          </p>
+          <ul class="contato-links reveal" role="list">
+            <li><a href="https://www.instagram.com/caju.films/" class="contato-link" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@caju.films</a></li>
+            <li><a href="mailto:cajufilms.rec@gmail.com" class="contato-link"><span>E-mail</span>cajufilms.rec@gmail.com</a></li>
+            <li><a href="https://wa.me/5531995989536" class="contato-link" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>+55 31 99598-9536</a></li>
+          </ul>
+        </div>
+
+        <form class="brief reveal" id="brief" novalidate>
+          <fieldset class="brief-step">
+            <legend><span>1</span> Que tipo de projeto?</legend>
+            <div class="chips" data-group="tipo">
+              <button type="button" class="chip" data-value="Marcas">Marcas</button>
+              <button type="button" class="chip" data-value="Corporate">Corporate</button>
+              <button type="button" class="chip" data-value="Arquitetura">Arquitetura</button>
+              <button type="button" class="chip" data-value="Lifestyle">Lifestyle</button>
+              <button type="button" class="chip" data-value="Eventos">Eventos</button>
+              <button type="button" class="chip" data-value="Viagens">Viagens</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="brief-step">
+            <legend><span>2</span> Para quando?</legend>
+            <div class="chips" data-group="prazo">
+              <button type="button" class="chip" data-value="o quanto antes">O quanto antes</button>
+              <button type="button" class="chip" data-value="nos próximos 3 meses">Próximos 3 meses</button>
+              <button type="button" class="chip" data-value="ainda estou planejando">Ainda planejando</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="brief-step">
+            <legend><span>3</span> Como podemos te chamar?</legend>
+            <div class="brief-fields">
+              <label class="field">
+                <input type="text" name="nome" id="briefNome" autocomplete="name" placeholder=" " />
+                <span>Seu nome</span>
+              </label>
+              <label class="field">
+                <input type="text" name="empresa" id="briefEmpresa" autocomplete="organization" placeholder=" " />
+                <span>Empresa / marca (opcional)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="brief-preview" aria-live="polite">
+            <span class="brief-preview-label">Prévia da mensagem</span>
+            <p id="briefPreview"></p>
+          </div>
+
+          <button type="submit" class="btn btn-caju btn-block magnetic">
+            <svg class="btn-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+            <span>Enviar pelo WhatsApp</span>
+          </button>
+          <p class="brief-note">Respondemos em horário comercial. Nada é salvo neste site.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
 
 
   <!-- ══════════════════════════════════════════════════════════════
        RODAPÉ
   ══════════════════════════════════════════════════════════════ -->
-  <footer role="contentinfo">
+  <footer class="site-footer">
     <div class="footer-inner">
-
-      <div class="footer-iso" aria-label="Caju Films">
-        <img src="caju-logo.png" alt="Caju Films" class="footer-logo-img"> width="72" height="72" />
+      <div class="footer-top">
+        <a href="#hero" class="footer-mark" aria-label="Voltar ao topo">
+          <svg aria-hidden="true"><use href="#caju-c"/></svg>
+        </a>
+        <nav class="footer-nav" aria-label="Links do rodapé">
+          <a href="https://www.instagram.com/caju.films/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://wa.me/5531995989536" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="mailto:cajufilms.rec@gmail.com">E-mail</a>
+        </nav>
       </div>
 
-      <p class="footer-brand">Caju Films</p>
-      <p class="footer-loc">Belo Horizonte · Brasil</p>
+      <p class="footer-word" aria-hidden="true">Caju <em>Films</em></p>
 
-      <nav class="footer-nav" aria-label="Links do rodapé">
-        <a href="https://www.instagram.com/caju.films/"
-           target="_blank" rel="noopener noreferrer">Instagram</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://wa.me/5531995989536"
-           target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <span aria-hidden="true">·</span>
-        <a href="mailto:cajufilms.rec@gmail.com">E-mail</a>
-      </nav>
-
-      <p class="footer-copy">© 2026 Caju Films. Todos os direitos reservados.</p>
-
+      <div class="footer-bottom">
+        <p>Belo Horizonte · Brasil · Internacional</p>
+        <p>© <span id="year">2026</span> Caju Films. Todos os direitos reservados.</p>
+        <a href="#hero" class="footer-top-link">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
 
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5531995989536?text=Ol%C3%A1%2C%20Caju%20Films.%20Cheguei%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+     class="wa-float" id="waFloat" target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+    <span class="wa-float-text">Vamos conversar?</span>
+  </a>
+
+
+  <!-- Modal de projeto -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close aria-label="Fechar projeto">
+        <span></span><span></span>
+      </button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <p class="modal-cat" id="modalCat"></p>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-actions">
+          <a href="#" class="btn btn-caju magnetic" id="modalCta" target="_blank" rel="noopener noreferrer">
+            <span>Quero um projeto assim</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <div class="modal-nav">
+            <button type="button" class="modal-step" id="modalPrev" aria-label="Projeto anterior">←</button>
+            <button type="button" class="modal-step" id="modalNext" aria-label="Próximo projeto">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
